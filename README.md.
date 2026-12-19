@@ -1,0 +1,108 @@
+# RECALLX 🧠
+### AI-Powered Persistent Memory Support Assistant
+
+**RECALLX is an intelligent technical support platform that remembers, learns from, and builds upon previous troubleshooting experiences.**
+
+Unlike traditional AI chatbots that primarily respond to the current conversation, RECALLX maintains persistent support memory, helping users avoid repeating information and receiving solutions that have already failed.
+
+---
+
+## 🚩 Problem Statement
+
+Traditional technical support systems often lack continuity.
+
+- Users repeatedly explain the same technical problems.
+- Previous troubleshooting attempts are easily forgotten.
+- Failed solutions may be suggested again.
+- Users struggle to track their problem-solving history.
+- Finding the right service contact can be difficult.
+
+This creates frustration, wastes time, and makes technical support less effective.
+
+## 💡 Our Solution
+
+RECALLX introduces persistent AI memory into technical support.
+
+It remembers previous problems, troubleshooting steps, and their outcomes to provide more contextual and continuous assistance.
+
+The goal is simple: **Users should not have to start from zero every time they need support.**
+
+## ✨ Key Features
+
+- **Persistent Memory:** Retains relevant information about previous support interactions.
+- **Smart Troubleshooting:** Uses previous experiences to guide future recommendations.
+- **Failed-Step Tracking:** Records unsuccessful troubleshooting attempts to reduce repeated suggestions.
+- **Problem History:** Allows users to revisit previously reported problems.
+- **Service Directory:** Provides relevant service contact information and support resources.
+- **AI-Powered Assistance:** Generates contextual responses using AI.
+
+## ⚙️ How RECALLX Works
+
+1. **User Reports a Problem:** The user describes a technical issue.
+2. **Memory Retrieval:** RECALLX retrieves relevant previous troubleshooting information.
+3. **AI Analysis:** The AI considers the current problem and available history.
+4. **Solution Generation:** It provides relevant troubleshooting guidance.
+5. **Outcome Tracking:** Successful and unsuccessful attempts can be recorded for future reference.
+
+## 🆚 What Makes RECALLX Different?
+
+| Traditional AI Chatbots | RECALLX |
+|---|---|
+| Focus on current conversation | Persistent support memory |
+| May repeat failed suggestions | Tracks failed attempts |
+| Limited problem continuity | Maintains problem history |
+| Generic responses | Context-aware assistance |
+
+## 🛠️ Technology Stack
+
+**Backend**
+- Python
+- FastAPI
+
+**Artificial Intelligence & Memory**
+- Groq API
+- Hindsight Memory
+
+**Frontend**
+- HTML
+- CSS
+- JavaScript
+
+## 🏗️ Project Structure
+
+```text
+RECALLX/
+├── backend/
+│   └── main.py
+├── frontend/
+│   └── index.html
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+## 🔮 Future Scope
+
+- Expand support to multiple technical domains.
+- Improve personalized troubleshooting through accumulated experiences.
+- Integrate additional support service providers.
+- Introduce multilingual support.
+- Develop more advanced memory-based recommendations.
+
+## 🔐 Security
+
+API keys and sensitive environment variables are stored separately and excluded from the public repository.
+
+## 📌 Project Status
+
+Hackathon Prototype
+
+## 🎯 Our Vision
+
+**From answering questions to remembering experiences.**
+
+RECALLX aims to transform technical support into a continuous, intelligent experience where every interaction can help make future assistance better.
+
+---
+
+*Built with the vision of making AI support more contextual, reliable, and user-centered.*
