@@ -1,0 +1,1009 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RECALLX | Intelligent Support</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #f6f7fc;
+    --white: #ffffff;
+    --text: #20243a;
+    --muted: #858ba3;
+    --purple: #7158e8;
+    --purple-dark: #5b43d1;
+    --blue: #4389f5;
+    --mint: #dff8ef;
+    --coral: #fff0e9;
+    --border: #eceefa;
+    --shadow: 0 12px 40px rgba(49, 54, 104, 0.07);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+}
+
+button, input, textarea { font: inherit; }
+
+.app {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 258px;
+    flex-shrink: 0;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    z-index: 5;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 8px;
+    margin-bottom: 35px;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 20px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #8468f4, #4389f5);
+    box-shadow: 0 6px 16px #7158e83d;
+}
+
+.brand-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.brand-sub {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+}
+
+.new-chat {
+    border: none;
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 13px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(110deg, var(--purple), var(--blue));
+    box-shadow: 0 7px 18px #7158e832;
+    transition: .2s;
+}
+
+.new-chat:hover { transform: translateY(-2px); }
+
+.side-heading {
+    color: #a0a4b7;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin: 30px 9px 12px;
+}
+
+.history-list {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.history-item {
+    padding: 11px 12px;
+    border-radius: 10px;
+    color: #666d85;
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 4px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.history-item:hover,
+.history-item.active {
+    background: #f0edff;
+    color: var(--purple-dark);
+}
+
+.sidebar-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 17px;
+}
+
+.memory-card {
+    background: linear-gradient(135deg, #f0edff, #eaf3ff);
+    padding: 14px;
+    border-radius: 14px;
+}
+
+.memory-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.memory-dot {
+    width: 8px;
+    height: 8px;
+    background: #32bd89;
+    border-radius: 50%;
+}
+
+.memory-description {
+    font-size: 11px;
+    color: #747c99;
+    line-height: 1.5;
+    margin-top: 7px;
+}
+
+/* MAIN AREA */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background:
+        radial-gradient(ellipse at 75% 0%, #e9e9ff 0%, transparent 34%),
+        radial-gradient(ellipse at 15% 95%, #e5f5ff 0%, transparent 35%),
+        var(--bg);
+}
+
+.topbar {
+    height: 76px;
+    padding: 0 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e9eaf3;
+    background: rgba(255,255,255,.76);
+    backdrop-filter: blur(14px);
+}
+
+.page-label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: #e9f9f1;
+    color: #26966b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.connection.offline {
+    background: #fff0eb;
+    color: #d56a4e;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffb7a2, #f6d3a1);
+    display: grid;
+    place-items: center;
+    color: #704b46;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+/* CHAT AREA */
+
+.chat-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 35px 20px 20px;
+    scroll-behavior: smooth;
+}
+
+.chat-inner {
+    max-width: 850px;
+    margin: 0 auto;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.welcome {
+    margin: auto 0;
+    padding: 25px 0 55px;
+    text-align: center;
+}
+
+.welcome-icon {
+    width: 66px;
+    height: 66px;
+    border-radius: 22px;
+    margin: 0 auto 22px;
+    display: grid;
+    place-items: center;
+    font-size: 29px;
+    background: linear-gradient(135deg, #e8e1ff, #dceeff);
+    box-shadow: 0 10px 30px #8173e522;
+}
+
+.welcome h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(27px, 4vw, 38px);
+    letter-spacing: -1.5px;
+    margin: 0 0 12px;
+}
+
+.gradient-text {
+    background: linear-gradient(100deg, #7858e8, #4389f5);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.welcome p {
+    color: #858ba3;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 470px;
+    margin: 0 auto;
+}
+
+.suggestions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 610px;
+    margin: 30px auto 0;
+}
+
+.suggestion {
+    border: 1px solid #e9e8f5;
+    background: rgba(255,255,255,.85);
+    border-radius: 15px;
+    padding: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: .2s;
+    color: var(--text);
+}
+
+.suggestion:hover {
+    border-color: #a99af3;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.suggestion-icon {
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.suggestion strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.suggestion span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* MESSAGES */
+
+.messages {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+    padding-bottom: 20px;
+}
+
+.message-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    animation: appear .25s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message-row.user { justify-content: flex-end; }
+
+.ai-avatar {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 15px;
+    background: linear-gradient(135deg, #8468f4, #4389f5);
+}
+
+.message-content {
+    max-width: min(75%, 650px);
+}
+
+.message-name {
+    color: #858ba3;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 2px 0 7px;
+}
+
+.message-bubble {
+    padding: 14px 17px;
+    border-radius: 5px 17px 17px 17px;
+    background: white;
+    border: 1px solid #eceefa;
+    box-shadow: 0 5px 18px rgba(40,45,90,.035);
+    font-size: 13px;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user .message-bubble {
+    background: linear-gradient(120deg, #7259e6, #557ce9);
+    color: white;
+    border: none;
+    border-radius: 17px 5px 17px 17px;
+}
+
+.typing {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 16px;
+}
+
+.typing span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #8c7ce9;
+    animation: bounce 1s infinite;
+}
+
+.typing span:nth-child(2) { animation-delay: .15s; }
+.typing span:nth-child(3) { animation-delay: .3s; }
+
+@keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-5px); }
+}
+
+/* INPUT */
+
+.composer-wrap {
+    padding: 15px 20px 20px;
+}
+
+.composer {
+    max-width: 850px;
+    margin: 0 auto;
+    background: white;
+    border: 1px solid #e7e8f3;
+    border-radius: 21px;
+    padding: 13px 14px 10px 19px;
+    box-shadow: 0 10px 35px rgba(57,60,120,.08);
+    transition: .2s;
+}
+
+.composer:focus-within {
+    border-color: #a99af3;
+    box-shadow: 0 10px 35px rgba(113,88,232,.12);
+}
+
+.composer textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    resize: none;
+    color: var(--text);
+    background: transparent;
+    font-size: 14px;
+    min-height: 36px;
+    max-height: 130px;
+    padding: 8px 0;
+    line-height: 1.6;
+}
+
+.composer textarea::placeholder { color: #a5a9bb; }
+
+.composer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 5px;
+}
+
+.composer-hint {
+    font-size: 10px;
+    color: #a0a5b7;
+}
+
+.send-button {
+    width: 39px;
+    height: 39px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #8064ed, #4389f5);
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.send-button:hover { transform: scale(1.06); }
+
+.send-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.footer-note {
+    text-align: center;
+    font-size: 10px;
+    color: #a0a5b7;
+    margin-top: 11px;
+}
+
+.error-note {
+    max-width: 850px;
+    margin: 0 auto 9px;
+    color: #c45c45;
+    font-size: 12px;
+    background: #fff0eb;
+    border-radius: 10px;
+    padding: 10px 13px;
+    display: none;
+}
+
+.mobile-menu { display: none; }
+
+@media(max-width: 760px) {
+    .sidebar {
+        position: fixed;
+        left: -270px;
+        top: 0;
+        bottom: 0;
+        transition: .25s;
+        box-shadow: var(--shadow);
+    }
+
+    .sidebar.open { left: 0; }
+
+    .mobile-menu {
+        display: block;
+        border: none;
+        background: transparent;
+        font-size: 22px;
+        cursor: pointer;
+        margin-right: 12px;
+    }
+
+    .topbar { padding: 0 16px; }
+    .chat-area { padding: 22px 13px; }
+    .composer-wrap { padding: 10px 12px 14px; }
+    .suggestions { grid-template-columns: 1fr; }
+    .message-content { max-width: 85%; }
+    .connection { font-size: 0; gap: 0; padding: 9px; }
+    .connection .status-text { display: none; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo">R</div>
+            <div>
+                <div class="brand-name">RECALLX</div>
+                <div class="brand-sub">INTELLIGENT SUPPORT</div>
+            </div>
+        </div>
+
+        <button class="new-chat" id="newChatButton">＋ &nbsp; New conversation</button>
+
+        <div class="side-heading">YOUR WORKSPACE</div>
+        <div class="history-list" id="historyList"></div>
+
+        <div class="sidebar-bottom">
+            <div class="memory-card">
+                <div class="memory-top">
+                    <span class="memory-dot"></span>
+                    Smart Memory
+                </div>
+                <div class="memory-description" id="memoryDescription">
+                    RECALLX uses previous support context when available.
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div style="display:flex;align-items:center">
+                <button class="mobile-menu" id="mobileMenu">☰</button>
+                <div class="page-label">Support workspace</div>
+            </div>
+
+            <div class="top-right">
+                <div class="connection offline" id="connectionStatus">
+                    <span>●</span>&nbsp;
+                    <span class="status-text">Checking server...</span>
+                </div>
+                <div class="avatar">R</div>
+            </div>
+        </header>
+
+        <section class="chat-area" id="chatArea">
+            <div class="chat-inner">
+                <div class="welcome" id="welcome">
+                    <div class="welcome-icon">✦</div>
+                    <h1>Let's solve it <span class="gradient-text">together.</span></h1>
+                    <p>
+                        Tell RECALLX what went wrong. It remembers support
+                        history and helps you move towards a solution.
+                    </p>
+
+                    <div class="suggestions">
+                        <button class="suggestion" data-prompt="My laptop is overheating even when I am only browsing the internet.">
+                            <div class="suggestion-icon">💻</div>
+                            <strong>Laptop problems</strong>
+                            <span>Overheating, slow performance, errors</span>
+                        </button>
+
+                        <button class="suggestion" data-prompt="My Wi-Fi keeps disconnecting. Help me troubleshoot it.">
+                            <div class="suggestion-icon">📶</div>
+                            <strong>Internet issues</strong>
+                            <span>Wi-Fi, connectivity, network errors</span>
+                        </button>
+
+                        <button class="suggestion" data-prompt="An application keeps crashing whenever I open it.">
+                            <div class="suggestion-icon">⚙️</div>
+                            <strong>Software issues</strong>
+                            <span>Crashes, installation, error messages</span>
+                        </button>
+
+                        <button class="suggestion" data-prompt="My phone battery is draining very quickly.">
+                            <div class="suggestion-icon">📱</div>
+                            <strong>Device problems</strong>
+                            <span>Battery, device, performance</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="messages" id="messages"></div>
+            </div>
+        </section>
+
+        <div class="composer-wrap">
+            <div class="error-note" id="errorNote"></div>
+
+            <form class="composer" id="chatForm">
+                <textarea
+                    id="messageInput"
+                    placeholder="Describe the problem you're facing..."
+                    rows="1"
+                    autocomplete="off"
+                ></textarea>
+
+                <div class="composer-bottom">
+                    <div class="composer-hint">Enter to send · Shift + Enter for a new line</div>
+                    <button class="send-button" id="sendButton" type="submit" title="Send message">↑</button>
+                </div>
+            </form>
+
+            <div class="footer-note">
+                RECALLX can make mistakes. Verify important instructions before acting.
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+const API_URL = "http://127.0.0.1:8001";
+const CUSTOMER_ID = "customer-001";
+
+const input = document.getElementById("messageInput");
+const form = document.getElementById("chatForm");
+const sendButton = document.getElementById("sendButton");
+const messages = document.getElementById("messages");
+const welcome = document.getElementById("welcome");
+const chatArea = document.getElementById("chatArea");
+const errorNote = document.getElementById("errorNote");
+const historyList = document.getElementById("historyList");
+const memoryDescription = document.getElementById("memoryDescription");
+
+let conversations = [];
+let currentConversationId = null;
+let isSending = false;
+
+function createId() {
+    return Date.now().toString() + Math.random().toString(16).slice(2);
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function loadConversations() {
+    try {
+        conversations = JSON.parse(localStorage.getItem("recallx_conversations") || "[]");
+        if (!Array.isArray(conversations)) conversations = [];
+    } catch {
+        conversations = [];
+    }
+    renderHistory();
+}
+
+function saveConversations() {
+    try {
+        localStorage.setItem("recallx_conversations", JSON.stringify(conversations));
+    } catch {
+        showError("Browser storage is full. Your current chat may not be saved.");
+    }
+    renderHistory();
+}
+
+function renderHistory() {
+    historyList.innerHTML = "";
+
+    if (conversations.length === 0) {
+        historyList.innerHTML =
+            '<div style="padding:10px;color:#a0a4b7;font-size:12px">Your conversations will appear here.</div>';
+        return;
+    }
+
+    conversations.slice().reverse().forEach(conversation => {
+        const item = document.createElement("div");
+        item.className = "history-item" +
+            (conversation.id === currentConversationId ? " active" : "");
+        item.textContent = conversation.title || "New conversation";
+        item.title = conversation.title || "New conversation";
+
+        item.addEventListener("click", () => openConversation(conversation.id));
+        historyList.appendChild(item);
+    });
+}
+
+function createConversation() {
+    const conversation = {
+        id: createId(),
+        title: "New conversation",
+        messages: [],
+        updatedAt: Date.now()
+    };
+
+    conversations.push(conversation);
+    currentConversationId = conversation.id;
+
+    messages.innerHTML = "";
+    welcome.style.display = "block";
+    hideError();
+    saveConversations();
+    input.focus();
+    closeMobileSidebar();
+}
+
+function getCurrentConversation() {
+    return conversations.find(item => item.id === currentConversationId);
+}
+
+function openConversation(id) {
+    const conversation = conversations.find(item => item.id === id);
+    if (!conversation) return;
+
+    currentConversationId = id;
+    messages.innerHTML = "";
+    welcome.style.display = conversation.messages.length ? "none" : "block";
+
+    conversation.messages.forEach(message => {
+        appendMessage(message.role, message.text);
+    });
+
+    hideError();
+    renderHistory();
+    scrollToBottom();
+    closeMobileSidebar();
+}
+
+function appendMessage(role, text) {
+    const row = document.createElement("div");
+    row.className = "message-row " + (role === "user" ? "user" : "assistant");
+
+    if (role === "user") {
+        row.innerHTML = `
+            <div class="message-content">
+                <div class="message-name" style="text-align:right">You</div>
+                <div class="message-bubble">${escapeHTML(text)}</div>
+            </div>`;
+    } else {
+        row.innerHTML = `
+            <div class="ai-avatar">✦</div>
+            <div class="message-content">
+                <div class="message-name">RECALLX Assistant</div>
+                <div class="message-bubble">${escapeHTML(text)}</div>
+            </div>`;
+    }
+
+    messages.appendChild(row);
+    scrollToBottom();
+    return row;
+}
+
+function showTyping() {
+    const row = document.createElement("div");
+    row.className = "message-row";
+    row.id = "typingIndicator";
+    row.innerHTML = `
+        <div class="ai-avatar">✦</div>
+        <div class="message-content">
+            <div class="message-name">RECALLX is thinking</div>
+            <div class="message-bubble typing">
+                <span></span><span></span><span></span>
+            </div>
+        </div>`;
+    messages.appendChild(row);
+    scrollToBottom();
+}
+
+function hideTyping() {
+    document.getElementById("typingIndicator")?.remove();
+}
+
+function scrollToBottom() {
+    requestAnimationFrame(() => {
+        chatArea.scrollTop = chatArea.scrollHeight;
+    });
+}
+
+function showError(message) {
+    errorNote.textContent = message;
+    errorNote.style.display = "block";
+}
+
+function hideError() {
+    errorNote.textContent = "";
+    errorNote.style.display = "none";
+}
+
+function setMemoryStatus(used) {
+    if (used === true) {
+        memoryDescription.textContent =
+            "Previous support context was used in this response.";
+    } else if (used === false) {
+        memoryDescription.textContent =
+            "No previous memory was used for this response.";
+    } else {
+        memoryDescription.textContent =
+            "Memory status is not available for this response.";
+    }
+}
+
+async function checkServer() {
+    const status = document.getElementById("connectionStatus");
+
+    try {
+        const response = await fetch(API_URL + "/health");
+        if (!response.ok) throw new Error("Server unavailable");
+
+        status.classList.remove("offline");
+        status.innerHTML = '<span>●</span>&nbsp;<span class="status-text">System online</span>';
+    } catch {
+        status.classList.add("offline");
+        status.innerHTML = '<span>●</span>&nbsp;<span class="status-text">Server offline</span>';
+    }
+}
+
+async function sendMessage() {
+    const message = input.value.trim();
+
+    if (!message || isSending) return;
+
+    hideError();
+
+    if (!currentConversationId) {
+        createConversation();
+    }
+
+    const conversation = getCurrentConversation();
+    if (!conversation) return;
+
+    isSending = true;
+    sendButton.disabled = true;
+
+    welcome.style.display = "none";
+
+    // Keep the typed message until the backend successfully responds.
+    const userRow = appendMessage("user", message);
+
+    showTyping();
+
+    try {
+        const response = await fetch(API_URL + "/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                customer_id: CUSTOMER_ID,
+                message: message
+            })
+        });
+
+        let data;
+        try {
+            data = await response.json();
+        } catch {
+            throw new Error("The server returned an invalid response.");
+        }
+
+        if (!response.ok) {
+            throw new Error(data.detail || data.message || "The server could not process your message.");
+        }
+
+        if (!data.reply) {
+            throw new Error("The server response did not contain a reply.");
+        }
+
+        // Only clear the textbox after a successful response.
+        input.value = "";
+        input.style.height = "36px";
+
+        conversation.messages.push(
+            { role: "user", text: message },
+            { role: "assistant", text: data.reply }
+        );
+
+        if (conversation.messages.length === 2) {
+            conversation.title = message.length > 35
+                ? message.substring(0, 35) + "..."
+                : message;
+        }
+
+        conversation.updatedAt = Date.now();
+
+        hideTyping();
+        appendMessage("assistant", data.reply);
+
+        setMemoryStatus(data.previous_memories_used);
+        saveConversations();
+
+    } catch (error) {
+        hideTyping();
+
+        // Remove the unsent bubble and preserve the original text.
+        userRow.remove();
+        input.value = message;
+        input.focus();
+
+        showError(
+            "Message not sent: " + error.message +
+            " Your message is still in the textbox. Check that the backend is running on port 8001, then try again."
+        );
+
+        if (conversation.messages.length === 0) {
+            welcome.style.display = "block";
+        }
+
+        checkServer();
+
+    } finally {
+        isSending = false;
+        sendButton.disabled = false;
+        scrollToBottom();
+    }
+}
+
+// Form submission handles both Enter and the send button.
+form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    console.log("DEFAULT PREVENTED:", event.defaultPrevented);
+
+    alert("RECALLX SEND BUTTON HANDLER WORKS");
+
+    sendMessage();
+
+    return false;
+});
+
+// Shift + Enter creates a new line. Normal Enter submits.
+input.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        form.requestSubmit();
+    }
+});
+
+// Resize textarea as the user types.
+input.addEventListener("input", () => {
+    input.style.height = "36px";
+    input.style.height = Math.min(input.scrollHeight, 130) + "px";
+});
+
+// Suggested problem buttons.
+document.querySelectorAll(".suggestion").forEach(button => {
+    button.addEventListener("click", () => {
+        input.value = button.dataset.prompt || "";
+        input.focus();
+        input.dispatchEvent(new Event("input"));
+    });
+});
+
+document.getElementById("newChatButton").addEventListener("click", createConversation);
+
+document.getElementById("mobileMenu").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.toggle("open");
+});
+
+function closeMobileSidebar() {
+    document.getElementById("sidebar").classList.remove("open");
+}
+console.log("RECALLX JAVASCRIPT IS RUNNING");
+// Start app.
+loadConversations();
+checkServer();
+setInterval(checkServer, 15000);
+</script>
+</body>
+</html>
