@@ -70,3 +70,16 @@ RECALLX is currently developed as a working prototype for a hackathon project.
 ## Vision
 
 To make technical support more continuous, personalised, and efficient through AI-powered memory.
+## Application Screenshots
+
+### 1. Main Dashboard
+![RECALLX Dashboard](Screenshot%20%283.5%29.png)
+
+### 2. AI Troubleshooting
+![AI Troubleshooting](Screenshot%281.5%29.png)
+
+### 3. Previous Problems
+![Previous Problems](screenshot%282.5%29.png)
+
+### 4. Persistent Memory
+![Persistent Memory](screenshot%284%29.png)
